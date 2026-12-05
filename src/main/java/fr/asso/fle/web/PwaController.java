@@ -65,7 +65,7 @@ public class PwaController {
         m.put("display", "standalone");
         m.put("lang", "fr");
         m.put("background_color", "#f5f7fb");
-        m.put("theme_color", "#3459e6");
+        m.put("theme_color", "#005291");
         m.put("icons", List.of(
                 icone("/icons/icon-192.png", "192x192", "any"),
                 icone("/icons/icon-512.png", "512x512", "any"),

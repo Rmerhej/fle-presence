@@ -1,0 +1,104 @@
+/* ==========================================================================
+   Charte graphique du Secours Catholique – Caritas France appliquée à FLE Présence
+   Bleu #005291 (couleur principale), corail #EA6548 (accent), ardoise #363E4B,
+   polices Raleway (texte, titres) et Bebas Neue (grands titres), angles plus droits.
+   Chargée après app.css : la retirer du gabarit suffit pour revenir à l'ancien thème.
+   ========================================================================== */
+
+/* Couleurs claires : uniquement hors mode sombre (sinon elles écraseraient celles du mode sombre) */
+:root:not([data-bs-theme="dark"]) {
+    --sc-bleu: #005291;
+    --sc-bleu-fonce: #003b69;
+    --sc-corail: #ea6548;
+    --sc-ardoise: #363e4b;
+
+    --bs-primary: #005291;
+    --bs-primary-rgb: 0, 82, 145;
+    --bs-link-color: #005291;
+    --bs-link-color-rgb: 0, 82, 145;
+    --bs-link-hover-color: #003b69;
+    --bs-link-hover-color-rgb: 0, 59, 105;
+    --bs-primary-bg-subtle: #e1ecf5;
+    --bs-primary-border-subtle: #a9c6de;
+    --bs-primary-text-emphasis: #003b69;
+    --bs-focus-ring-color: rgba(0, 82, 145, .25);
+    --bs-border-radius: .25rem;
+    --bs-border-radius-sm: .2rem;
+    --bs-border-radius-lg: .35rem;
+    --bs-body-font-family: "Raleway", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+    --fle-fond: #f1f2f4;
+    --fle-encre: #2b3240;
+    --fle-bleu: #005291;
+    --fle-bleu-clair: #e1ecf5;
+    --fle-entete: linear-gradient(120deg, #003b69 0%, #005291 70%, #15518c 100%);
+}
+
+[data-bs-theme="dark"] {
+    --sc-corail: #ef7a60;
+    --bs-primary: #5aa0d8;
+    --bs-primary-rgb: 90, 160, 216;
+    --bs-link-color: #7ab4e2;
+    --bs-link-color-rgb: 122, 180, 226;
+    --bs-link-hover-color: #a3cbec;
+    --bs-link-hover-color-rgb: 163, 203, 236;
+    --fle-bleu: #7ab4e2;
+    --fle-bleu-clair: rgba(122, 180, 226, .15);
+    --fle-entete: linear-gradient(120deg, #00213d 0%, #003b69 65%, #005291 100%);
+    --bs-body-font-family: "Raleway", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* Typographie : Raleway partout, Bebas Neue en capitales pour les grands titres (comme le site de l'association) */
+/* Raleway dessine les chiffres « à l'ancienne » par défaut : on force des chiffres alignés (9h30, 12, 2026) */
+body { font-family: var(--bs-body-font-family); font-variant-numeric: lining-nums; }
+h1, h2, h3, h4, .navbar-brand, .titre-display,
+.kpi .kpi-valeur, .jour-titre, .seance-heure, .compteur input, .pied .pied-titre {
+    font-family: "Raleway", sans-serif;
+}
+.entete h1, h1.display-6 {
+    font-family: "Bebas Neue", "Raleway", sans-serif;
+    font-weight: 400;
+    letter-spacing: .02em;
+    font-size: calc(2rem + 1.6vw);
+    line-height: 1;
+}
+@media (min-width: 1200px) { .entete h1, h1.display-6 { font-size: 3.4rem; } }
+.pied .pied-titre { text-transform: uppercase; letter-spacing: .06em; }
+
+/* Bandeau : bleu de l'association, filet corail en bas, angles droits */
+.entete {
+    border-radius: 0;
+    border-bottom: 6px solid var(--sc-corail, #ea6548);
+}
+.entete .text-primary { color: #ffd3c8 !important; }
+.entete a.btn-light, .entete .btn-light { color: #005291; }
+.entete .btn-outline-primary { --bs-btn-hover-color: #005291; --bs-btn-active-color: #005291; }
+
+/* Boutons : rectangulaires, bleu plein ; l'action principale reste bleue, le corail sert d'accent */
+.btn { border-radius: .2rem; font-weight: 600; }
+.btn-primary {
+    --bs-btn-bg: #005291; --bs-btn-border-color: #005291;
+    --bs-btn-hover-bg: #003b69; --bs-btn-hover-border-color: #003b69;
+    --bs-btn-active-bg: #003b69; --bs-btn-active-border-color: #003b69;
+    --bs-btn-disabled-bg: #005291; --bs-btn-disabled-border-color: #005291;
+    --bs-btn-focus-shadow-rgb: 0, 82, 145;
+}
+.btn-outline-primary {
+    --bs-btn-color: var(--bs-primary); --bs-btn-border-color: var(--bs-primary);
+    --bs-btn-hover-bg: var(--bs-primary); --bs-btn-hover-border-color: var(--bs-primary);
+    --bs-btn-active-bg: var(--bs-primary); --bs-btn-active-border-color: var(--bs-primary);
+    --bs-btn-focus-shadow-rgb: 0, 82, 145;
+}
+.nav-pills { --bs-nav-pills-link-active-bg: var(--bs-primary); }
+.form-control:focus, .form-select:focus { border-color: #5aa0d8; box-shadow: 0 0 0 .25rem rgba(0, 82, 145, .2); }
+
+/* Cartes et blocs : angles plus droits, plus sobres */
+.card, .modal-content, .dropdown-menu { border-radius: .35rem; }
+.card { --bs-card-border-radius: .35rem; --bs-card-inner-border-radius: .3rem; }
+
+/* Accent corail : soulignement des titres de jour et icônes de ville */
+.jour-titre { border-left: 4px solid var(--sc-corail, #ea6548); padding-left: .6rem; }
+.fond-bleu { background: var(--fle-bleu-clair) !important; color: var(--fle-bleu) !important; }
+.lien-retour { border-radius: .2rem; }
+.bouton-haut { background: var(--sc-corail, #ea6548); }
+.pied a:hover { color: var(--bs-primary); }

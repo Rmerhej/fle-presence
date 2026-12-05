@@ -14,3 +14,18 @@
     font-display: swap;
     src: url("Nunito-latin.woff") format("woff");
 }
+/* Charte du Secours Catholique : Raleway (texte et titres) et Bebas Neue (grands titres). Licence SIL OFL 1.1. */
+@font-face {
+    font-family: "Raleway";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("Raleway-latin.woff2") format("woff2");
+}
+@font-face {
+    font-family: "Bebas Neue";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("BebasNeue-latin.woff2") format("woff2");
+}

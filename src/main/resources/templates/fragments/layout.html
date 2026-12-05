@@ -59,7 +59,7 @@
 <head th:fragment="head(titre)">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#3459e6">
+    <meta name="theme-color" content="#005291">
     <title th:text="${titre} + ' · FLE Présence'">FLE Présence</title>
     <!-- Description et aperçu quand le lien est partagé (WhatsApp, Facebook, SMS…) -->
     <th:block th:with="desc=${descriptionPage} ?: 'Application de gestion des présences des cours de français (FLE) animés par des bénévoles : planning, saisie des présences, statistiques, et dates des cours pour les apprenants.',
@@ -99,6 +99,8 @@
     <link rel="stylesheet" th:href="@{/vendor/bootstrap/bootstrap.min.css}">
     <link rel="stylesheet" th:href="@{/vendor/bootstrap-icons/bootstrap-icons.min.css}">
     <link rel="stylesheet" th:href="@{/css/app.css}">
+    <!-- Charte graphique du Secours Catholique (couleurs, polices) : retirer cette ligne pour revenir à l'ancien thème -->
+    <link rel="stylesheet" th:href="@{/css/charte.css}">
 </head>
 
 <!-- ============================================================ NAVBAR -->
