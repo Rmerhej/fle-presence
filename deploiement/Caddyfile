@@ -21,3 +21,25 @@
         -Server
     }
 }
+
+planning-securite.duckdns.org {
+    reverse_proxy plansecu-app:8080
+}
+
+demo-planning-securite.duckdns.org {
+    reverse_proxy plansecu-demo:8080
+}
+
+
+
+fle-eval.duckdns.org {
+    encode zstd gzip
+    reverse_proxy fle-eval-app:8080
+    header {
+        Strict-Transport-Security "max-age=31536000"
+        X-Content-Type-Options "nosniff"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        X-Frame-Options "DENY"
+        -Server
+    }
+}
