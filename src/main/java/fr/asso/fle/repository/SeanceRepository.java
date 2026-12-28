@@ -40,7 +40,8 @@ public interface SeanceRepository extends JpaRepository<Seance, Long> {
     /** Séances passées maintenues pour lesquelles aucune présence n'a été saisie. */
     @Query("""
             select s from Seance s
-            where s.groupe.unite = :unite and s.statut = fr.asso.fle.model.StatutSeance.PREVUE
+                        where s.groupe.unite = :unite and s.groupe.actif = true
+              and s.statut = fr.asso.fle.model.StatutSeance.PREVUE
               and s.date between :du and :au
               and not exists (select p from Presence p where p.seance = s)
             order by s.date desc
