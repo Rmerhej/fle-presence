@@ -129,6 +129,34 @@ public class SeanceService {
         return n;
     }
 
+    /** Rattrapage : on ne remonte pas plus loin que cela dans le passé. */
+    public static final int RATTRAPAGE_MAX_JOURS = 92;
+
+    /**
+     * Crée les séances passées (depuis une date jusqu'à hier) à partir des horaires actuels de l'unité,
+     * pour pouvoir saisir après coup les présences d'un groupe créé en retard.
+     * Les séances qui existent déjà ne sont pas dupliquées.
+     */
+    @Transactional
+    public int rattraper(UniteLocale unite, LocalDate depuis) {
+        LocalDate hier = LocalDate.now().minusDays(1);
+        if (depuis == null) {
+            throw new RegleMetierException("Choisissez la date de début du rattrapage.");
+        }
+        if (depuis.isAfter(hier)) {
+            throw new RegleMetierException("Choisissez une date passée : le planning à venir se complète tout seul.");
+        }
+        if (depuis.isBefore(LocalDate.now().minusDays(RATTRAPAGE_MAX_JOURS))) {
+            throw new RegleMetierException("Le rattrapage est limité aux 3 derniers mois.");
+        }
+        int n = genererDepuisCreneaux(creneauRepository.findActifsParUnite(unite), depuis, hier);
+        if (n > 0) {
+            journal.noter(unite, TypeAction.PLANNING_GENERE,
+                    n + " séance(s) passée(s) ajoutée(s) depuis le " + JOUR.format(depuis));
+        }
+        return n;
+    }
+
     /** Chaque nuit à 3h, prolonge le planning de toutes les unités. */
     @Scheduled(cron = "0 0 3 * * *", zone = "Europe/Paris")
     @Transactional
