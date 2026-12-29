@@ -132,6 +132,20 @@ public class ResponsableController {
         return "redirect:/responsable";
     }
 
+    @PostMapping("/seances/rattraper")
+    public String rattraper(@RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate depuis,
+                            RedirectAttributes ra) {
+        try {
+            int n = seanceService.rattraper(monUnite(), depuis);
+            ra.addFlashAttribute("succes", n == 0
+                    ? "Aucune séance à ajouter : elles existent déjà."
+                    : n + " séance(s) passée(s) ajoutée(s). Les présences peuvent maintenant être saisies.");
+        } catch (RegleMetierException e) {
+            ra.addFlashAttribute("erreur", e.getMessage());
+        }
+        return "redirect:/responsable";
+    }
+
     @PostMapping("/seances")
     public String ajouterSeance(@RequestParam(required = false) Long groupeId,
                                 @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date,
