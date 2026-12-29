@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.server.ResponseStatusException;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.time.LocalDate;
@@ -98,9 +99,17 @@ public class PublicController {
     @GetMapping("/u/{slug}")
     public String planning(@PathVariable String slug,
                            @RequestParam(required = false) Long groupe,
-                           Model model) {
-        UniteLocale unite = uniteRepository.findBySlugAndActiveTrue(slug)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+                              Model model,
+                           RedirectAttributes ra) {
+        UniteLocale unite = uniteRepository.findBySlugAndActiveTrue(slug).orElse(null);
+        if (unite == null) {
+            // Unité en pause : retour à l'accueil plutôt qu'une page d'erreur. Adresse inconnue : 404.
+            if (!uniteRepository.existsBySlug(slug)) {
+                throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+            }
+            ra.addFlashAttribute("info", "Cette unité n'a pas de cours en ce moment. Choisissez votre ville ci-dessous.");
+            return "redirect:/";
+        }
 
         List<Groupe> groupes = administrationService.groupes(unite);
         LocalDate aujourdHui = LocalDate.now();
