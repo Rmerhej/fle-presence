@@ -173,6 +173,13 @@
             <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Fermer"></button>
         </div>
     </div>
+          <div th:if="${info}" class="toast align-items-center text-bg-primary border-0" role="status" aria-live="polite"
+         data-auto="true" data-bs-delay="8000">
+        <div class="d-flex">
+            <div class="toast-body"><i class="bi bi-info-circle-fill me-2"></i><span th:text="${info}">Info</span></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Fermer"></button>
+        </div>
+    </div>
     <div th:if="${erreur}" class="toast align-items-center text-bg-danger border-0" role="alert" aria-live="assertive"
          data-auto="true" data-bs-autohide="false">
         <div class="d-flex">
